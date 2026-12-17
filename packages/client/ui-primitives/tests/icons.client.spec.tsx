@@ -302,19 +302,16 @@ describe('product icon set', () => {
 })
 
 describe('FishLogo', () => {
-  it('renders the theme-adaptive aoqiHarness mascot mark', () => {
+  it('renders the full-color aoqiHarness mascot mark', () => {
     const { container } = render(<primitives.FishLogo />)
     const svg = container.querySelector('svg')!
     expect(svg.getAttribute('width')).toBe('24')
     expect(svg.getAttribute('height')).toBe('24')
     expect(svg.getAttribute('viewBox')).toBe('0 0 24 24')
     expect(svg.getAttribute('data-aqh-logo')).toBe('')
-    const mask = svg.querySelector('mask')!
-    expect(mask).not.toBeNull()
-    expect(svg.querySelector('[mask]')?.getAttribute('mask')).toBe(`url(#${mask.id})`)
-    expect(container.querySelectorAll('linearGradient')).toHaveLength(0)
-    expect(container.innerHTML).toContain('currentColor')
-    expect(container.innerHTML).not.toMatch(/#22D3EE|#2563EB|#7C3AED|#FBBF24/i)
+    for (const color of ['#000', '#fbef71', '#fee9d6', 'white']) {
+      expect(svg.querySelector(`[fill="${color}"]`)).not.toBeNull()
+    }
   })
 })
 

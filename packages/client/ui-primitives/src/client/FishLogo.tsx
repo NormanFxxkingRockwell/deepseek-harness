@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import type { IconProps } from './icons/props.ts'
 
 /**
@@ -14,28 +13,13 @@ export const FISH_LOGO_VIEWBOX = { width: 24, height: 24 }
  */
 export const FISH_LOGO_PATH = 'M4 9.2C2.9 11.2 2.9 13.6 3.8 15.7C5.1 18.6 7.7 21.1 11 21.9C14.6 22.8 18 21.7 19.9 19.2C21.2 17.4 21.7 15.2 21.3 12.9'
 
-/** Cutouts shared by the mascot's reflective lenses and toothy grin. */
-const FISH_LOGO_CUTOUTS = (
-  <>
-    <path d="M5.1 12.8 7.4 10.4" fill="none" stroke="#000" strokeWidth="0.9" strokeLinecap="round" />
-    <path d="M7.3 13 9.4 10.4" fill="none" stroke="#000" strokeWidth="0.9" strokeLinecap="round" />
-    <path d="M15.2 12.8 17.3 10.4" fill="none" stroke="#000" strokeWidth="0.9" strokeLinecap="round" />
-    <path d="M17.4 13 19.5 10.4" fill="none" stroke="#000" strokeWidth="0.9" strokeLinecap="round" />
-    <path d="M7.1 16.9C9.6 17.4 13.5 17.6 17.3 16.7C16.5 18.1 14.6 18.7 12.3 18.7C10.1 18.7 8.2 18 7.1 16.9Z" fill="#000" />
-  </>
-)
-
 /**
- * Render the aoqiHarness app mark: the retro mascot head with swept hair,
- * reflective sunglasses, and a wide grin. The ink is `currentColor`, so the
- * mark rides the label ink in every theme; only the mask's luminance strokes
- * are fixed white and black.
+ * Render the full-color aoqiHarness mascot.
  * @param props.size - mark edge in px (default 24; square viewBox).
  * @param props.className - extra class for layout placement.
  * @returns the square logo svg (aria-hidden decorative brand art).
  */
 export function FishLogo({ size = 24, className }: IconProps) {
-  const maskId = `aqh-logo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       width={size}
@@ -46,36 +30,22 @@ export function FishLogo({ size = 24, className }: IconProps) {
       aria-hidden="true"
       data-aqh-logo=""
     >
-      <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" />
-          {FISH_LOGO_CUTOUTS}
-        </mask>
-      </defs>
-      {/* The top of the head is deliberately open: hair and glasses replace it. */}
-      <path
-        d={FISH_LOGO_PATH}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M3.6 7.6C2.3 6.8 1.3 5.2 2.1 3.8C2.8 2.6 4.3 2.4 5.4 2.9C5.8 1.5 7.4 0.8 8.8 1.6C10.1 0.7 12.4 1.1 13.1 2.5C15.2 1.8 17.9 2.7 18.8 4.5C20.6 4.5 22 5.9 21.8 7.9C21.7 8.3 21.6 8.5 21.4 8.8C18.8 7.9 16 7.5 13 7.8C10.2 7.4 7.6 7.5 5.4 8.3C4.7 8.5 4.1 8.2 3.6 7.6Z"
-        fill="currentColor"
-        fillOpacity="0.2"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-      {/* Solid lenses and grin; the mask turns the highlights and teeth into
-          transparent cutouts, so the surface behind the mark shows through. */}
-      <g fill="currentColor" mask={`url(#${maskId})`}>
-        <path d="M3.8 10C5.6 10 8.3 9.8 10.8 9.7L10.9 11.8C10.7 12.9 9.6 13.5 8 13.6C6.2 13.7 4.7 13.1 4.1 12Z" />
-        <path d="M13.8 9.7C16.3 9.8 19 10 20.8 10V12C20.2 13.1 18.7 13.7 16.9 13.6C15.3 13.5 14.2 12.9 14 11.8Z" />
-        <rect x="10.7" y="9.75" width="3.2" height="1.7" rx="0.8" />
-        <path d="M6 16C8.2 15.7 10.5 15.7 12.4 16C14.5 16.3 16.6 16.1 18.3 15.6C18.7 15.5 19 15.7 18.8 16.2C18 18.7 15.6 19.9 12.3 19.9C9.1 19.9 6.8 18.6 5.9 16.4C5.8 16.2 5.8 16 6 16Z" />
+      <g fill="#000" transform="translate(12 12) scale(.023) translate(-411 -504.5)">
+        <path stroke="#050608" strokeWidth="8" d="M106 105Q66 208 166 166C214 128 223 66 306 82C375 98 392 11 462 6C538 11 552 79 603 87C775 111 724 201 766 255C856 357 803 485 748 571L768 599L761 615C816 691 742 776 666 778C575 882 489 1007 349 1003Q247 987 188 902Q-16 764 25 498L27 386Q-10 335 25 278C-9 186 44 129 106 105Z" />
+        <g fill="#e9de69">
+          <path d="M34 357Q24 332 41 303Q58 322 85 330L72 354Z M78 135C54 217 152 205 187 168C236 120 249 80 307 104C355 121 358 110 401 69C448 19 462 28 505 36C559 57 544 93 629 114C735 139 703 181 750 270C803 364 791 415 742 524Q720 472 650 414C756 374 716 282 652 279C575 275 562 287 544 268L511 217C469 166 457 194 365 239C331 254 302 214 281 212C236 204 205 277 129 305C88 321 45 290 41 250Q31 180 78 135Z" />
+          <path fill="#fbef71" d="M34 357Q24 332 41 303Q58 322 85 330L72 354Z M78 135C54 217 152 205 187 168C236 120 249 80 307 104C355 121 358 110 401 69Q441 26 472 31Q539 105 552 274L544 268L511 217C469 166 457 194 365 239C331 254 302 214 281 212C236 204 205 277 129 305C88 321 45 290 41 250Q31 180 78 135Z" />
+        </g>
+        <g fill="#f2d6bd">
+          <path d="M111 353L122 333C203 296 245 210 287 228C319 248 347 280 407 249C486 202 493 244 540 287C562 308 660 281 679 331Q695 373 615 405Q606 410 641 430Q694 475 732 545L730 549L595 412Q599 378 591 377Q376 345 111 353Z" />
+          <path fill="#fee9d6" d="M111 353Q119 332 125 331C204 299 244 206 287 228C319 248 346 279 406 249C476 211 487 228 533 281L547 371Q331 344 111 353Z" />
+          <path d="M50 550Q111 636 221 585Q244 629 275 605Q244 568 242 551Q242 543 277 490C331 680 562 647 588 478L694 577Q676 581 695 587Q760 617 752 684Q743 742 649 757Q641 758 631 776Q574 856 484 907Q438 943 513 919Q374 1023 262 932Q319 945 369 935C166 908 29 767 50 550Z" />
+          <path fill="#fee9d6" d="M50 550Q111 636 221 585Q244 629 275 605Q244 568 242 551Q242 543 277 490C309 612 459 658 542 581Q509 797 369 935C166 908 29 767 50 550Z M262 932Q319 945 365 936L326 970Q285 962 262 932Z" />
+        </g>
+        <path fill="white" d="M165 368H241L121 582Q106 578 91 568Q105 511 165 368M442 378L518 385L399 595Q379 591 364 583Q372 543 442 378" />
+        <path d="M597 519Q593 505 606 515C676 574 672 619 613 540Z M585 565Q581 558 591 553C602 547 636 582 621 594Q609 599 585 565M570 603C565 593 578 586 588 602C601 621 581 622 570 603" />
+        <path d="M106 674L141 636Q155 625 151 649Q150 656 156 657Q280 696 401 672Q409 672 404 661Q394 633 411 647C486 696 469 697 460 731Q450 766 442 765L430 728C309 804 244 800 143 715Q139 712 138 720Q134 731 128 714L106 681Z M245 804L283 808C302 809 306 837 283 834Q229 829 229 816Q226 802 245 804" />
+        <path fill="white" d="M143 699Q134 674 156 675C198 682 290 724 417 687Q433 699 424 703C310 776 247 779 143 699" />
       </g>
     </svg>
   )

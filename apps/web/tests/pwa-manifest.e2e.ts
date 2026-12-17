@@ -135,8 +135,8 @@ it('ships fixed-color favicons selected by document media queries', async () => 
   const dark = await readFile(join(DIST_ROOT, 'favicon-dark.svg'), 'utf8')
   expect(light).not.toContain('<style>')
   expect(light).toContain('fill="#000"')
-  expect(dark).toContain('fill="#fff"')
-  expect(light.replaceAll('#000', '#fff')).toBe(dark)
+  expect(light).toContain('fill="#fbef71"')
+  expect(light.replace('stroke="#050608" stroke-width="8"', 'stroke="#fff" stroke-width="30"')).toBe(dark)
 })
 
 it('preserves fractional coverage along the Apple icon curves', async () => {
