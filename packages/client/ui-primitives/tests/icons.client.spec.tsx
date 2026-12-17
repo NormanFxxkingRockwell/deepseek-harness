@@ -302,18 +302,19 @@ describe('product icon set', () => {
 })
 
 describe('FishLogo', () => {
-  it('renders the square aoqiHarness tile mark', () => {
+  it('renders the theme-adaptive aoqiHarness mascot mark', () => {
     const { container } = render(<primitives.FishLogo />)
     const svg = container.querySelector('svg')!
     expect(svg.getAttribute('width')).toBe('24')
     expect(svg.getAttribute('height')).toBe('24')
     expect(svg.getAttribute('viewBox')).toBe('0 0 24 24')
     expect(svg.getAttribute('data-aqh-logo')).toBe('')
-    expect(container.querySelectorAll('path')).toHaveLength(2)
-    expect(container.querySelectorAll('rect')).toHaveLength(1)
-    expect(container.querySelectorAll('circle')).toHaveLength(1)
-    expect(container.querySelectorAll('linearGradient')).toHaveLength(1)
-    expect(container.innerHTML).not.toContain('currentColor')
+    const mask = svg.querySelector('mask')!
+    expect(mask).not.toBeNull()
+    expect(svg.querySelector('[mask]')?.getAttribute('mask')).toBe(`url(#${mask.id})`)
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(0)
+    expect(container.innerHTML).toContain('currentColor')
+    expect(container.innerHTML).not.toMatch(/#22D3EE|#2563EB|#7C3AED|#FBBF24/i)
   })
 })
 

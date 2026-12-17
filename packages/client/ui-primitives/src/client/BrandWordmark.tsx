@@ -8,7 +8,7 @@ export interface BrandWordmarkProps extends IconProps {
 }
 
 /**
- * Render the aoqiHarness brand lockup: the app tile optionally followed by
+ * Render the aoqiHarness brand lockup: the app mark optionally followed by
  * the product name as live text (no rasterized legacy wordmark geometry).
  * @param props.size - height in px (default 24; the mark is square and the
  *   name scales with it).

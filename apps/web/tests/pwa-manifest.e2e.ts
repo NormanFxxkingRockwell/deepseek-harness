@@ -136,7 +136,7 @@ it('ships fixed-color favicons selected by document media queries', async () => 
   expect(light).not.toContain('<style>')
   expect(light).toContain('fill="#000"')
   expect(dark).toContain('fill="#fff"')
-  expect(dark.replace('fill="#fff"', 'fill="#000"')).toBe(light)
+  expect(light.replaceAll('#000', '#fff')).toBe(dark)
 })
 
 it('preserves fractional coverage along the Apple icon curves', async () => {
