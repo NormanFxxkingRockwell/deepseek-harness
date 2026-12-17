@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-brand",
-  "description": "Stateless branded primitive types for the DeepSeek Harness",
+  "description": "Stateless branded primitive types for the aoqiHarness",
   "version": "0.3.0-rc.3",
   "publishConfig": {
     "access": "public"

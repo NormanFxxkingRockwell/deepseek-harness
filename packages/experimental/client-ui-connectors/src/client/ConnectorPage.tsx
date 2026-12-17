@@ -47,7 +47,7 @@ export function ConnectorPage({ connector, icon, status, version, language, t, i
   /** The connector's brand icon, as its row shows it. */
   readonly icon: string
   readonly status: ConnectorStatus | undefined
-  /** DSH release Install asks for; a build that carries none offers no Install. */
+  /** AQH release Install asks for; a build that carries none offers no Install. */
   readonly version: string | undefined
   /** Active interface language. */
   readonly language: string

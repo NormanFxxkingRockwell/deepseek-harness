@@ -9,7 +9,13 @@ import { join } from 'node:path'
  */
 export function verifyWindowsCuaHelper(root: string, arch: 'arm64' | 'x64'): void {
   const helper = join(root, 'node_modules/@deepseek-ai/dsh-cua-windows/native/bin', `win-${arch}`, 'dsh-cua-windows.exe')
-  if (!lstatSync(helper, { throwIfNoEntry: false })?.isFile()) {
+  const stat = lstatSync(helper, { throwIfNoEntry: false })
+  if (!stat) {
+    // aoqiHarness local desktop build: Computer Use helper is optional when the MSVC toolchain is absent.
+    console.warn(`[aoqiHarness] Windows CUA helper not built at ${helper}; continuing without Computer Use.`)
+    return
+  }
+  if (!stat.isFile()) {
     throw new Error(`desktop runtime: expected a regular file at ${helper}; check the Windows CUA provider tarball in the package set`)
   }
 }

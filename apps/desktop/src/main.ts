@@ -75,6 +75,12 @@ import { hasLinuxTrayHost, hasLinuxTrayItem } from './linux-tray.ts'
 import { DesktopTray } from './tray.ts'
 import { DesktopBackgroundNotice } from './background-notice.ts'
 
+// aoqiHarness keeps its Electron profile away from an installed aoqiHarness:
+// the single-instance lock, browser cache, and settings must never be shared.
+if (app.isPackaged) {
+  app.setPath('userData', process.env.DSH_AOQI_USER_DATA_DIR || join(app.getPath('appData'), 'aoqiHarness'))
+}
+
 let appImageWork = Promise.resolve()
 let canMoveImage = (): boolean => true
 
@@ -287,6 +293,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
     height: 820,
     minWidth: 520,
     minHeight: 600,
+    title: 'aoqiHarness',
     show,
     ...(process.platform === 'linux' && primary ? { frame: false, autoHideMenuBar: true } : {}),
     ...(process.platform === 'win32' && primary ? {
@@ -319,6 +326,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
       devTools: true,
     },
   })
+  if (primary) window.on('page-title-updated', (event) => { event.preventDefault() })
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (['http:', 'https:'].includes(new URL(url).protocol)) void shell.openExternal(url)
     return { action: 'deny' }
@@ -1276,7 +1284,7 @@ async function main(): Promise<void> {
   const applicationIconPath = development ? join(app.getAppPath(), 'resources', 'icon-windows.png')
     : join(process.resourcesPath, 'icon.png')
   app.setAboutPanelOptions({
-    applicationName: 'DeepSeek Harness',
+    applicationName: 'aoqiHarness',
     applicationVersion: app.getVersion(),
     // The release has no separate build number; omit Electron's bundle version.
     version: '',

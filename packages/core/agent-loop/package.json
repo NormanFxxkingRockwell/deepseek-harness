@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-agent-loop",
-  "description": "The concrete agent loop plugin for the DeepSeek Harness",
+  "description": "The concrete agent loop plugin for the aoqiHarness",
   "version": "0.3.0-rc.3",
   "publishConfig": {
     "access": "public"

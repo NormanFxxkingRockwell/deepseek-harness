@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-webhook",
-  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed DeepSeek Harness Sessions",
+  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed aoqiHarness Sessions",
   "version": "0.3.0-rc.3",
   "publishConfig": {
     "access": "public"

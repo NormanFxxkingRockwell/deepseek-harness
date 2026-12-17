@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-llm-retry",
-  "description": "Provider-routed LLM request retry policy for the DeepSeek Harness",
+  "description": "Provider-routed LLM request retry policy for the aoqiHarness",
   "version": "0.3.0-rc.3",
   "publishConfig": {
     "access": "public"

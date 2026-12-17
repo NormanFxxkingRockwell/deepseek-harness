@@ -86,14 +86,14 @@ export const OPTIONAL_BUNDLES: readonly string[] = [
   '@deepseek-ai/dsh-client-ui-exec-host',
 ]
 
-/** Public DSH release members available through the ordinary on-demand bundle installer. */
+/** Public AQH release members available through the ordinary on-demand bundle installer. */
 export const ON_DEMAND_BUNDLES: readonly string[] = [
   '@deepseek-ai/dsh-subagent-claude-code',
   '@deepseek-ai/dsh-subagent-codex',
 ]
 
 /**
- * The official connector bundles: public DSH release members published at the DSH version and installed separately.
+ * The official connector bundles: public AQH release members published at the AQH version and installed separately.
  * The installation does not ship them, and the plugin manager does not list one until a profile installs it.
  * `OFFICIAL_CONNECTOR_CATALOG` embeds their metadata in this order.
  */

@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-storage-json",
-  "description": "JSON file KV storage backend for the DeepSeek Harness storage hub",
+  "description": "JSON file KV storage backend for the aoqiHarness storage hub",
   "version": "0.3.0-rc.3",
   "publishConfig": {
     "access": "public"

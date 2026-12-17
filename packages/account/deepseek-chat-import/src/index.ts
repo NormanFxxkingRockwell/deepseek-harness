@@ -1,6 +1,6 @@
 /**
  * Host plugin importing a DeepSeek chat export (chat.deepseek.com
- * `deepseek_data-*.zip`) as stored DSH Sessions in a chosen Workspace. The
+ * `deepseek_data-*.zip`) as stored AQH Sessions in a chosen Workspace. The
  * browser uploads the archive, or the Host obtains it from the signed-in
  * DeepSeek account. The archive is staged in an unnamed file of the staging
  * directory while it is imported.

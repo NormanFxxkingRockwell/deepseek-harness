@@ -180,8 +180,13 @@ async function main(): Promise<void> {
         manifestVersion(join(DSH_OUTPUT_ROOT, 'node_modules/@deepseek-ai/libreoffice-kit/package.json'), 'LibreOffice Kit'))
     }
     if (target.platform === 'darwin' || target.platform === 'win32') {
-      await packagingStep(process.env.DSH_DESKTOP_PACKAGING_RUN_DIR, 'runtime:cua-animator',
-        async () => { buildCuaAnimator(DSH_OUTPUT_ROOT, target) })
+      try {
+        await packagingStep(process.env.DSH_DESKTOP_PACKAGING_RUN_DIR, 'runtime:cua-animator',
+          async () => { buildCuaAnimator(DSH_OUTPUT_ROOT, target) })
+      } catch (error) {
+        // aoqiHarness local desktop build: the CUA animator needs the MSVC/.NET toolchains, which are optional here.
+        console.warn(`[aoqiHarness] CUA animator not built; continuing without it: ${error instanceof Error ? error.message : String(error)}`)
+      }
     }
     if (process.platform === 'darwin' && process.env.DSH_DESKTOP_UNSIGNED !== '1') {
       const cacheDirectory = resolveMacOSSignatureCacheDirectory(process.env, BUILD_PATHS.root)

@@ -1341,7 +1341,7 @@ function stripYamlScalar(value: string): string {
 
 const BASE_COMPOSITION = {
   id: 'dsh_base',
-  title: 'DSH Base Composition',
+  title: 'AQH Base Composition',
   label: 'packages/bundle/base/cordis.patch.yml',
   config: 'packages/bundle/base/cordis.patch.yml',
   summary: 'The dsh-base bundle patch shared by the web, headless, sdk, sdk-preset, and acp profiles; their mode bundles and user layers patch over it, while sdk-minimal owns a separate standalone tree.',

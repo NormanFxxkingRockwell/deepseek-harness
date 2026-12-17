@@ -23,7 +23,7 @@ export interface ConnectorsState {
 export interface ConnectorsFace {
   /** Tab state and the interface language, bound by the renderer as useConnectors and useLocale. */
   hooks: { connectors: SnapshotStore<ConnectorsState>; locale: HostObservable<LocaleSnapshot> }
-  /** DSH release the install buttons ask for; undefined in a build that carries none. */
+  /** AQH release the install buttons ask for; undefined in a build that carries none. */
   version: string | undefined
   /** Read the states unless a read already ran. */
   ensure: () => void
@@ -55,7 +55,7 @@ export class ConnectorsController {
 
   /**
    * Build the tab's injected face.
-   * @param version - the DSH release the install buttons ask for.
+   * @param version - the AQH release the install buttons ask for.
    * @returns the tab's state source and actions.
    */
   face(version: string | undefined): ConnectorsFace {

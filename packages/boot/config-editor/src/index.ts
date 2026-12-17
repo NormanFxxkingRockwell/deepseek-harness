@@ -299,7 +299,7 @@ export class ConfigEditor extends Service {
     catch (error) {
       if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
     }
-    // Preserve a home patch symlink managed outside DSH.
+    // Preserve a home patch symlink managed outside AQH.
     const path = home === undefined ? target : realpathSync(target)
     const before = existing ?? '[]\n'
     const document = parseDocument(before, {
